@@ -1,239 +1,252 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hand Motion Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<title>Motion Capture Studio V3</title>
 
-        body {
-            margin: 0;
-            padding: 18px;
-            background: #0d1117;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
+body {
+    margin: 0;
+    background: #090e17;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        h1 {
-            text-align: center;
-            color: #58a6ff;
-            margin-bottom: 8px;
-        }
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 16px;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #8b949e;
-            margin-bottom: 25px;
-        }
+h1 {
+    text-align: center;
+    font-size: 25px;
+}
 
-        .camera-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            background: #000;
-            border: 2px solid #30363d;
-            border-radius: 16px;
-            overflow: hidden;
-        }
+.subtitle {
+    text-align: center;
+    color: #8495ad;
+}
 
-        video, canvas {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            top: 0;
-            left: 0;
-        }
+.viewer {
+    position: relative;
+    background: #000;
+    border: 1px solid #26354a;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 220px;
+}
 
-        video {
-            visibility: hidden;
-        }
+video {
+    display: none;
+}
 
-        #countdown {
-            position: absolute;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            font-size: 90px;
-            font-weight: bold;
-            color: white;
-            pointer-events: none;
-            text-shadow: 0 0 20px black;
-        }
+canvas {
+    width: 100%;
+    display: block;
+}
 
-        .panel {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 15px;
-            margin-top: 15px;
-        }
+#countdown {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 90px;
+    font-weight: bold;
+    pointer-events: none;
+}
 
-        .buttons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
+#rec {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: #ff4242;
+    font-weight: bold;
+}
 
-        button, select {
-            border: 1px solid #30363d;
-            border-radius: 9px;
-            padding: 15px 8px;
-            font-size: 15px;
-            color: white;
-            background: #21262d;
-            cursor: pointer;
-        }
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
 
-        button:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
+button, select {
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: #1c293d;
+    color: white;
+    font-size: 15px;
+}
 
-        .green {
-            background: #238636;
-        }
+button:disabled {
+    opacity: .35;
+}
 
-        .red {
-            background: #da3633;
-        }
+#startCamera {
+    background: #2563eb;
+}
 
-        .blue {
-            background: #1f6feb;
-        }
+#record {
+    background: #dc2626;
+}
 
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            text-align: center;
-        }
+#download {
+    background: #16864b;
+}
 
-        .stat {
-            background: #0d1117;
-            padding: 12px 4px;
-            border-radius: 8px;
-        }
+.status {
+    margin-top: 15px;
+    background: #111b2b;
+    border-radius: 14px;
+    padding: 15px;
+}
 
-        .value {
-            font-size: 23px;
-            color: #58a6ff;
-            margin-bottom: 6px;
-        }
+.row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #26354a;
+}
 
-        #status {
-            text-align: center;
-            color: #8b949e;
-            padding: 10px;
-            line-height: 1.6;
-        }
+.on {
+    color: #35df85;
+}
 
-        select {
-            width: 100%;
-            margin-bottom: 10px;
-        }
+.off {
+    color: #ff6262;
+}
 
-        .recording {
-            color: #ff4545 !important;
-        }
-    </style>
+#message {
+    text-align: center;
+    color: #9fb5d0;
+    margin: 15px;
+}
+
+#stats {
+    text-align: center;
+    margin: 12px;
+    color: #91a5c0;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+select {
+    width: 100%;
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<main>
 
-    <h1>Hand Motion Studio</h1>
+<h1>Motion Capture Studio V3</h1>
+<p class="subtitle">HAND • FOREARM • FACE</p>
 
-    <div class="subtitle">
-        نظام تسجيل حركة اليدين — V1.0
+<div class="viewer">
+    <video id="video" playsinline muted></video>
+    <canvas id="canvas"></canvas>
+    <div id="countdown"></div>
+    <div id="rec"></div>
+</div>
+
+<div id="message">اضغط تشغيل الكاميرا</div>
+
+<div id="stats">
+    FPS: 0 | Frames: 0
+</div>
+
+<div class="controls">
+
+    <button id="startCamera">
+        تشغيل الكاميرا
+    </button>
+
+    <button id="switchCamera" disabled>
+        تبديل الكاميرا
+    </button>
+
+    <button id="record" disabled>
+        بدء التسجيل
+    </button>
+
+    <button id="stop" disabled>
+        إيقاف التسجيل
+    </button>
+
+    <button id="preview" disabled>
+        معاينة التسجيل
+    </button>
+
+    <button id="download" disabled>
+        تحميل JSON
+    </button>
+
+</div>
+
+<label>قوة إزالة الاهتزازات</label>
+
+<select id="smooth">
+    <option value="1">خفيف</option>
+    <option value="2">متوسط</option>
+    <option value="3" selected>قوي</option>
+    <option value="4">شديد</option>
+</select>
+
+<div class="status">
+
+    <div class="row">
+        <span>اليد اليمنى</span>
+        <span id="rightHand" class="off">غير ظاهر</span>
     </div>
 
-    <div class="camera-box">
-
-        <video id="video" autoplay playsinline muted></video>
-
-        <canvas id="canvas"></canvas>
-
-        <div id="countdown"></div>
-
+    <div class="row">
+        <span>الساعد الأيمن</span>
+        <span id="rightArm" class="off">غير ظاهر</span>
     </div>
 
-    <div id="status">اضغط تشغيل الكاميرا للبدء</div>
-
-    <div class="panel stats">
-
-        <div class="stat">
-            <div class="value" id="handCount">0</div>
-            الأيادي
-        </div>
-
-        <div class="stat">
-            <div class="value" id="frameCount">0</div>
-            الفريمات
-        </div>
-
-        <div class="stat">
-            <div class="value" id="duration">0.0</div>
-            الثواني
-        </div>
-
+    <div class="row">
+        <span>اليد اليسرى</span>
+        <span id="leftHand" class="off">غير ظاهر</span>
     </div>
 
-    <div class="panel">
+    <div class="row">
+        <span>الساعد الأيسر</span>
+        <span id="leftArm" class="off">غير ظاهر</span>
+    </div>
 
-        <select id="cameraType">
-            <option value="environment">الكاميرا الخلفية</option>
-            <option value="user">الكاميرا الأمامية</option>
-        </select>
-
-        <div class="buttons">
-
-            <button id="startCamera" class="green">
-                تشغيل الكاميرا
-            </button>
-
-            <button id="stopCamera">
-                إيقاف الكاميرا
-            </button>
-
-            <button id="startRecord" class="red" disabled>
-                تسجيل الحركة
-            </button>
-
-            <button id="stopRecord" disabled>
-                إيقاف التسجيل
-            </button>
-
-            <button id="preview" disabled>
-                معاينة التسجيل
-            </button>
-
-            <button id="download" class="blue" disabled>
-                تصدير JSON
-            </button>
-
-        </div>
-
+    <div class="row">
+        <span>الوجه</span>
+        <span id="face" class="off">غير ظاهر</span>
     </div>
 
 </div>
 
+</main>
+
 <script type="module">
 
 import {
+    FilesetResolver,
     HandLandmarker,
-    FilesetResolver
+    PoseLandmarker,
+    FaceLandmarker
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+
+// ==========================================
+// VARIABLES
+// ==========================================
 
 const $ = id => document.getElementById(id);
 
@@ -241,481 +254,1155 @@ const video = $("video");
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 
-let detector = null;
+let handModel;
+let poseModel;
+let faceModel;
+
 let stream = null;
+let facingMode = "environment";
 
-let cameraRunning = false;
+let running = false;
 let recording = false;
-let countingDown = false;
 let previewing = false;
+let countingDown = false;
 
-let frames = [];
-let recordStart = 0;
-let lastRecordTime = -Infinity;
+let loopId = 0;
 let lastVideoTime = -1;
+let lastTimestamp = 0;
 
-let cameraSession = 0;
-let previewSession = 0;
+let startTime = 0;
+let rawFrames = [];
+let processedFrames = [];
 
-const TARGET_FPS = 30;
+let liveFilters = new Map();
 
-const connections = [
-    [0,1], [1,2], [2,3], [3,4],
-    [0,5], [5,6], [6,7], [7,8],
-    [5,9], [9,10], [10,11], [11,12],
-    [9,13], [13,14], [14,15], [15,16],
-    [13,17], [17,18], [18,19], [19,20],
+let fps = 0;
+let lastFPS = performance.now();
+let fpsCounter = 0;
+
+// ==========================================
+// CONNECTIONS
+// ==========================================
+
+const HAND_CONNECTIONS = [
+    [0,1],[1,2],[2,3],[3,4],
+    [0,5],[5,6],[6,7],[7,8],
+    [5,9],[9,10],[10,11],[11,12],
+    [9,13],[13,14],[14,15],[15,16],
+    [13,17],[17,18],[18,19],[19,20],
     [0,17]
 ];
 
-function setStatus(text) {
-    $("status").textContent = text;
+const FACE_CONNECTIONS = [
+    [10,338],[338,297],[297,332],
+    [332,284],[284,251],[251,389],
+    [389,356],[356,454],[454,323],
+    [323,361],[361,288],[288,397],
+    [397,365],[365,379],[379,378],
+    [378,400],[400,377],[377,152],
+    [152,148],[148,176],[176,149],
+    [149,150],[150,136],[136,172],
+    [172,58],[58,132],[132,93],
+    [93,234],[234,127],[127,162],
+    [162,21],[21,54],[54,103],
+    [103,67],[67,109],[109,10],
+    [33,160],[160,158],[158,133],
+    [133,153],[153,144],[144,33],
+    [362,385],[385,387],[387,263],
+    [263,373],[373,380],[380,362],
+    [61,40],[40,37],[37,0],
+    [0,267],[267,270],[270,291],
+    [291,321],[321,314],[314,17],
+    [17,84],[84,91],[91,61]
+];
+
+// ==========================================
+// INITIALIZE MODELS
+// ==========================================
+
+async function createModel(Model, vision, options) {
+
+    try {
+
+        return await Model.createFromOptions(
+            vision,
+            {
+                ...options,
+                baseOptions: {
+                    ...options.baseOptions,
+                    delegate: "GPU"
+                }
+            }
+        );
+
+    } catch (error) {
+
+        return await Model.createFromOptions(
+            vision,
+            {
+                ...options,
+                baseOptions: {
+                    ...options.baseOptions,
+                    delegate: "CPU"
+                }
+            }
+        );
+    }
 }
 
-function updateButtons() {
+async function initialize() {
 
-    $("startCamera").disabled =
-        cameraRunning || countingDown || previewing;
+    if (handModel && poseModel && faceModel) return;
 
-    $("stopCamera").disabled = !cameraRunning;
-
-    $("startRecord").disabled =
-        !cameraRunning || recording || countingDown || previewing;
-
-    $("stopRecord").disabled = !recording;
-
-    $("preview").disabled =
-        recording || countingDown || previewing || frames.length === 0;
-
-    $("download").disabled =
-        recording || countingDown || frames.length === 0;
-
-    $("cameraType").disabled =
-        cameraRunning || countingDown || previewing;
-}
-
-async function initializeDetector() {
-
-    if (detector) return;
-
-    setStatus("جار تحميل نظام الذكاء الاصطناعي...");
+    $("message").textContent = "جار تحميل أنظمة التتبع...";
 
     const vision = await FilesetResolver.forVisionTasks(
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
     );
 
-    const modelPath =
-        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+    handModel = await createModel(
+        HandLandmarker,
+        vision,
+        {
+            baseOptions: {
+                modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+            },
+            runningMode: "VIDEO",
+            numHands: 2,
+            minHandDetectionConfidence: 0.55,
+            minHandPresenceConfidence: 0.55,
+            minTrackingConfidence: 0.55
+        }
+    );
 
-    const options = {
-        baseOptions: {
-            modelAssetPath: modelPath,
-            delegate: "GPU"
-        },
-        runningMode: "VIDEO",
-        numHands: 2,
-        minHandDetectionConfidence: 0.6,
-        minHandPresenceConfidence: 0.6,
-        minTrackingConfidence: 0.6
-    };
+    poseModel = await createModel(
+        PoseLandmarker,
+        vision,
+        {
+            baseOptions: {
+                modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+            },
+            runningMode: "VIDEO",
+            numPoses: 1,
+            minPoseDetectionConfidence: 0.5,
+            minPosePresenceConfidence: 0.5,
+            minTrackingConfidence: 0.5
+        }
+    );
 
-    try {
-
-        detector = await HandLandmarker.createFromOptions(
-            vision, options
-        );
-
-    } catch (error) {
-
-        options.baseOptions.delegate = "CPU";
-
-        detector = await HandLandmarker.createFromOptions(
-            vision, options
-        );
-    }
+    faceModel = await createModel(
+        FaceLandmarker,
+        vision,
+        {
+            baseOptions: {
+                modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+            },
+            runningMode: "VIDEO",
+            numFaces: 1,
+            outputFaceBlendshapes: true,
+            outputFacialTransformationMatrixes: true
+        }
+    );
 }
 
-async function startCamera() {
+// ==========================================
+// CAMERA
+// ==========================================
+
+async function openCamera() {
+
+    running = false;
+    cancelAnimationFrame(loopId);
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+            facingMode,
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            frameRate: { ideal: 30 }
+        }
+    });
+
+    video.srcObject = stream;
+
+    await video.play();
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    liveFilters.clear();
+
+    lastVideoTime = -1;
+    running = true;
+
+    $("record").disabled = false;
+    $("switchCamera").disabled = false;
+
+    $("message").textContent = "الكاميرا جاهزة";
+
+    loop();
+}
+
+$("startCamera").onclick = async () => {
 
     $("startCamera").disabled = true;
 
     try {
 
-        if (!navigator.mediaDevices?.getUserMedia) {
-            throw new Error("الكاميرا تحتاج اتصال HTTPS");
-        }
-
-        await initializeDetector();
-
-        setStatus("جار تشغيل الكاميرا...");
-
-        stream = await navigator.mediaDevices.getUserMedia({
-            audio: false,
-            video: {
-                facingMode: {
-                    ideal: $("cameraType").value
-                },
-                width: { ideal: 640 },
-                height: { ideal: 480 },
-                frameRate: { ideal: 30 }
-            }
-        });
-
-        video.srcObject = stream;
-
-        await video.play();
-
-        canvas.width = video.videoWidth || 640;
-        canvas.height = video.videoHeight || 480;
-
-        cameraRunning = true;
-        lastVideoTime = -1;
-
-        cameraSession++;
-
-        setStatus("الكاميرا تعمل — ضع يدك أمامها");
-
-        updateButtons();
-
-        const session = cameraSession;
-
-        requestAnimationFrame(
-            time => detectLoop(time, session)
-        );
+        await initialize();
+        await openCamera();
 
     } catch (error) {
 
-        stopCamera();
+        $("message").textContent =
+            "خطأ: " + error.message;
 
-        setStatus("خطأ: " + error.message);
-
-        console.error(error);
+        $("startCamera").disabled = false;
     }
-}
+};
 
-function stopCamera() {
+$("switchCamera").onclick = async () => {
 
-    if (recording) stopRecording();
+    if (recording || countingDown || previewing) return;
 
-    cameraRunning = false;
-    countingDown = false;
-
-    cameraSession++;
-
-    $("countdown").textContent = "";
-
-    if (stream) {
-
-        stream.getTracks().forEach(track => track.stop());
-
-        stream = null;
-    }
-
-    video.srcObject = null;
-
-    $("handCount").textContent = "0";
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    setStatus("الكاميرا متوقفة");
-
-    updateButtons();
-}
-
-function drawHand(points, color) {
-
-    if (!points || points.length < 21) return;
-
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-
-    for (const [a, b] of connections) {
-
-        ctx.beginPath();
-
-        ctx.moveTo(
-            points[a].x * canvas.width,
-            points[a].y * canvas.height
-        );
-
-        ctx.lineTo(
-            points[b].x * canvas.width,
-            points[b].y * canvas.height
-        );
-
-        ctx.stroke();
-    }
-
-    for (const point of points) {
-
-        ctx.beginPath();
-
-        ctx.arc(
-            point.x * canvas.width,
-            point.y * canvas.height,
-            4,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-    }
-}
-
-function drawHands(hands) {
-
-    for (const hand of hands) {
-
-        const color = hand.label === "Left"
-            ? "#00ff88"
-            : "#58a6ff";
-
-        drawHand(hand.landmarks, color);
-    }
-}
-
-function detectLoop(now, session) {
-
-    if (!cameraRunning || session !== cameraSession) return;
+    facingMode = facingMode === "environment"
+        ? "user"
+        : "environment";
 
     try {
-
-        if (
-            video.readyState >= 2 &&
-            video.currentTime !== lastVideoTime
-        ) {
-
-            lastVideoTime = video.currentTime;
-
-            const result = detector.detectForVideo(video, now);
-
-            const hands = result.landmarks.map((points, index) => {
-
-                const category =
-                    result.handedness?.[index]?.[0];
-
-                return {
-                    label: category?.categoryName || "Unknown",
-
-                    confidence: category?.score || 0,
-
-                    landmarks: points.map(p => ({
-                        x: p.x,
-                        y: p.y,
-                        z: p.z
-                    })),
-
-                    world_landmarks:
-                        (result.worldLandmarks?.[index] || [])
-                        .map(p => ({
-                            x: p.x,
-                            y: p.y,
-                            z: p.z
-                        }))
-                };
-            });
-
-            if (!previewing) {
-
-                ctx.clearRect(
-                    0, 0, canvas.width, canvas.height
-                );
-
-                ctx.drawImage(
-                    video, 0, 0,
-                    canvas.width, canvas.height
-                );
-
-                drawHands(hands);
-
-                $("handCount").textContent = hands.length;
-            }
-
-            if (
-                recording &&
-                now >= recordStart &&
-                now - lastRecordTime >= 1000 / TARGET_FPS - 1
-            ) {
-
-                lastRecordTime = now;
-
-                frames.push({
-                    time: (now - recordStart) / 1000,
-                    hands: hands
-                });
-
-                $("frameCount").textContent = frames.length;
-
-                $("duration").textContent =
-                    ((now - recordStart) / 1000).toFixed(1);
-            }
-        }
-
+        await openCamera();
     } catch (error) {
-
-        console.error(error);
-
-        stopCamera();
-
-        setStatus("تعذر تتبع اليد: " + error.message);
-
-        return;
+        $("message").textContent = error.message;
     }
+};
 
-    requestAnimationFrame(
-        time => detectLoop(time, session)
+// ==========================================
+// LANDMARK UTILITIES
+// ==========================================
+
+function copyPoints(points) {
+
+    return points.map(p => ({
+        x: p.x,
+        y: p.y,
+        z: p.z || 0,
+        visibility: p.visibility ?? 1
+    }));
+}
+
+function distance(a, b) {
+
+    return Math.hypot(
+        a.x - b.x,
+        a.y - b.y
     );
 }
 
-function wait(ms) {
-
-    return new Promise(resolve => setTimeout(resolve, ms));
+function clone(value) {
+    return JSON.parse(JSON.stringify(value));
 }
 
-async function startRecording() {
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
 
-    if (!cameraRunning || recording || countingDown) return;
+// ==========================================
+// LIVE ANTI-JITTER FILTER
+// ==========================================
+
+function filterPoint(key, point, world = false) {
+
+    const level = Number($("smooth").value);
+
+    const settings = {
+        1: [0.75, 0.0005],
+        2: [0.55, 0.0010],
+        3: [0.38, 0.0018],
+        4: [0.22, 0.0030]
+    };
+
+    const [baseAlpha, deadZone] = settings[level];
+
+    const threshold = world
+        ? deadZone * 0.5
+        : deadZone;
+
+    const previous = liveFilters.get(key);
+
+    if (!previous) {
+
+        liveFilters.set(key, { ...point });
+
+        return { ...point };
+    }
+
+    const movement = Math.hypot(
+        point.x - previous.x,
+        point.y - previous.y,
+        point.z - previous.z
+    );
+
+    if (movement < threshold) {
+
+        return {
+            ...previous,
+            visibility: point.visibility
+        };
+    }
+
+    // الحركات السريعة تحصل على استجابة أسرع
+    const alpha = clamp(
+        baseAlpha + movement * 4,
+        baseAlpha,
+        0.95
+    );
+
+    const result = {
+        x: previous.x + (point.x - previous.x) * alpha,
+        y: previous.y + (point.y - previous.y) * alpha,
+        z: previous.z + (point.z - previous.z) * alpha,
+        visibility: point.visibility
+    };
+
+    liveFilters.set(key, result);
+
+    return result;
+}
+
+function filterPoints(key, points, world = false) {
+
+    return points.map(
+        (point, index) =>
+            filterPoint(`${key}_${index}`, point, world)
+    );
+}
+
+// ==========================================
+// FOREARM DETECTION
+// ==========================================
+
+function extractForearms(poseResult, hands) {
+
+    const result = [];
+
+    if (!poseResult.landmarks?.length) return result;
+
+    const points = poseResult.landmarks[0];
+    const world = poseResult.worldLandmarks?.[0];
+
+    const sides = [
+        {
+            label: "Left",
+            elbow: 13,
+            wrist: 15
+        },
+        {
+            label: "Right",
+            elbow: 14,
+            wrist: 16
+        }
+    ];
+
+    for (const side of sides) {
+
+        const elbow = points[side.elbow];
+        const wrist = points[side.wrist];
+
+        if (!elbow || !wrist) continue;
+
+        if ((elbow.visibility ?? 0) < 0.55) continue;
+        if ((wrist.visibility ?? 0) < 0.55) continue;
+
+        if (
+            elbow.x < 0 || elbow.x > 1 ||
+            elbow.y < 0 || elbow.y > 1 ||
+            wrist.x < 0 || wrist.x > 1 ||
+            wrist.y < 0 || wrist.y > 1
+        ) continue;
+
+        let matchedHand = null;
+        let bestDistance = 0.12;
+
+        for (const hand of hands) {
+
+            const d = distance(
+                hand.landmarks[0],
+                wrist
+            );
+
+            if (d < bestDistance) {
+
+                bestDistance = d;
+                matchedHand = hand;
+            }
+        }
+
+        result.push({
+
+            label: matchedHand
+                ? matchedHand.label
+                : side.label,
+
+            confidence: Math.min(
+                elbow.visibility,
+                wrist.visibility
+            ),
+
+            landmarks: copyPoints([
+                elbow,
+                matchedHand
+                    ? matchedHand.landmarks[0]
+                    : wrist
+            ]),
+
+            world_landmarks: world
+                ? copyPoints([
+                    world[side.elbow],
+                    world[side.wrist]
+                ])
+                : []
+        });
+    }
+
+    return result;
+}
+
+// ==========================================
+// DETECT ALL PARTS
+// ==========================================
+
+function detect(timestamp) {
+
+    const handResult = handModel.detectForVideo(
+        video, timestamp
+    );
+
+    const poseResult = poseModel.detectForVideo(
+        video, timestamp
+    );
+
+    const faceResult = faceModel.detectForVideo(
+        video, timestamp
+    );
+
+    const hands = [];
+
+    for (
+        let i = 0;
+        i < handResult.landmarks.length;
+        i++
+    ) {
+
+        const category = handResult.handedness[i][0];
+
+        hands.push({
+
+            label: category.categoryName,
+            confidence: category.score,
+
+            landmarks: copyPoints(
+                handResult.landmarks[i]
+            ),
+
+            world_landmarks: copyPoints(
+                handResult.worldLandmarks[i]
+            )
+        });
+    }
+
+    const forearms = extractForearms(
+        poseResult,
+        hands
+    );
+
+    let face = null;
+
+    if (faceResult.faceLandmarks?.length) {
+
+        face = {
+
+            landmarks: copyPoints(
+                faceResult.faceLandmarks[0]
+            ),
+
+            blendshapes:
+                faceResult.faceBlendshapes?.[0]
+                    ?.categories?.map(category => ({
+                        name: category.categoryName,
+                        score: category.score
+                    })) || [],
+
+            matrix: Array.from(
+                faceResult
+                    .facialTransformationMatrixes?.[0]
+                    ?.data || []
+            )
+        };
+    }
+
+    return {
+        hands,
+        forearms,
+        face
+    };
+}
+
+// ==========================================
+// SMOOTH LIVE PREVIEW
+// ==========================================
+
+function smoothLive(frame) {
+
+    const result = clone(frame);
+
+    const activeKeys = new Set();
+
+    for (const hand of result.hands) {
+
+        const key = `hand_${hand.label}`;
+
+        hand.landmarks = filterPoints(
+            key,
+            hand.landmarks
+        );
+
+        hand.world_landmarks = filterPoints(
+            key + "_world",
+            hand.world_landmarks,
+            true
+        );
+
+        activeKeys.add(key);
+    }
+
+    for (const arm of result.forearms) {
+
+        const key = `arm_${arm.label}`;
+
+        arm.landmarks = filterPoints(
+            key,
+            arm.landmarks
+        );
+
+        arm.world_landmarks = filterPoints(
+            key + "_world",
+            arm.world_landmarks,
+            true
+        );
+
+        activeKeys.add(key);
+    }
+
+    if (result.face) {
+
+        result.face.landmarks = filterPoints(
+            "face",
+            result.face.landmarks
+        );
+
+        activeKeys.add("face");
+    }
+
+    // إعادة ضبط الفلتر عند اختفاء الجزء
+    for (const key of liveFilters.keys()) {
+
+        const exists = [...activeKeys].some(
+            prefix => key.startsWith(prefix + "_")
+        );
+
+        if (!exists) liveFilters.delete(key);
+    }
+
+    return result;
+}
+
+// ==========================================
+// DRAW
+// ==========================================
+
+function drawLine(a, b, color, width = 3) {
+
+    if (!a || !b) return;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        a.x * canvas.width,
+        a.y * canvas.height
+    );
+
+    ctx.lineTo(
+        b.x * canvas.width,
+        b.y * canvas.height
+    );
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+}
+
+function drawPoint(point, color, radius = 4) {
+
+    ctx.beginPath();
+
+    ctx.arc(
+        point.x * canvas.width,
+        point.y * canvas.height,
+        radius,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle = color;
+    ctx.fill();
+}
+
+function drawFrame(frame, showCamera = true) {
+
+    ctx.fillStyle = "#090e17";
+
+    ctx.fillRect(
+        0, 0, canvas.width, canvas.height
+    );
+
+    if (showCamera) {
+
+        ctx.drawImage(
+            video,
+            0, 0,
+            canvas.width,
+            canvas.height
+        );
+    }
+
+    for (const hand of frame.hands) {
+
+        const color = hand.label === "Right"
+            ? "#00ff88"
+            : "#00c8ff";
+
+        for (const [a,b] of HAND_CONNECTIONS) {
+
+            drawLine(
+                hand.landmarks[a],
+                hand.landmarks[b],
+                color
+            );
+        }
+
+        for (const point of hand.landmarks) {
+            drawPoint(point, "#ffffff", 3);
+        }
+    }
+
+    for (const arm of frame.forearms) {
+
+        const color = arm.label === "Right"
+            ? "#ffad33"
+            : "#bb77ff";
+
+        drawLine(
+            arm.landmarks[0],
+            arm.landmarks[1],
+            color,
+            6
+        );
+
+        drawPoint(arm.landmarks[0], color, 7);
+        drawPoint(arm.landmarks[1], color, 7);
+    }
+
+    if (frame.face) {
+
+        for (const [a,b] of FACE_CONNECTIONS) {
+
+            drawLine(
+                frame.face.landmarks[a],
+                frame.face.landmarks[b],
+                "#ffdd44",
+                2
+            );
+        }
+    }
+}
+
+// ==========================================
+// DETECTION STATUS
+// ==========================================
+
+function setStatus(id, detected) {
+
+    const element = $(id);
+
+    element.textContent = detected
+        ? "تم الاكتشاف"
+        : "غير ظاهر";
+
+    element.className = detected ? "on" : "off";
+}
+
+function updateStatus(frame) {
+
+    setStatus(
+        "rightHand",
+        frame.hands.some(h => h.label === "Right")
+    );
+
+    setStatus(
+        "leftHand",
+        frame.hands.some(h => h.label === "Left")
+    );
+
+    setStatus(
+        "rightArm",
+        frame.forearms.some(a => a.label === "Right")
+    );
+
+    setStatus(
+        "leftArm",
+        frame.forearms.some(a => a.label === "Left")
+    );
+
+    setStatus("face", !!frame.face);
+}
+
+// ==========================================
+// MAIN LOOP
+// ==========================================
+
+function loop() {
+
+    if (!running) return;
+
+    if (
+        !previewing &&
+        video.readyState >= 2 &&
+        video.currentTime !== lastVideoTime
+    ) {
+
+        lastVideoTime = video.currentTime;
+
+        const timestamp = Math.max(
+            performance.now(),
+            lastTimestamp + 0.01
+        );
+
+        lastTimestamp = timestamp;
+
+        try {
+
+            const raw = detect(timestamp);
+            const filtered = smoothLive(raw);
+
+            drawFrame(filtered);
+            updateStatus(filtered);
+
+            if (recording) {
+
+                rawFrames.push({
+                    time: (timestamp - startTime) / 1000,
+                    ...raw
+                });
+
+                $("rec").textContent =
+                    "● REC " +
+                    ((timestamp - startTime) / 1000)
+                        .toFixed(1) + "s";
+            }
+
+            fpsCounter++;
+
+            if (timestamp - lastFPS >= 1000) {
+
+                fps = Math.round(
+                    fpsCounter * 1000 /
+                    (timestamp - lastFPS)
+                );
+
+                fpsCounter = 0;
+                lastFPS = timestamp;
+            }
+
+            $("stats").textContent =
+                `FPS: ${fps} | Frames: ${rawFrames.length}`;
+
+        } catch (error) {
+
+            $("message").textContent =
+                "Tracking error: " + error.message;
+        }
+    }
+
+    loopId = requestAnimationFrame(loop);
+}
+
+// ==========================================
+// RECORDING
+// ==========================================
+
+const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+$("record").onclick = async () => {
+
+    if (recording || countingDown || previewing) return;
 
     countingDown = true;
 
-    const session = cameraSession;
+    $("record").disabled = true;
+    $("switchCamera").disabled = true;
+    $("download").disabled = true;
+    $("preview").disabled = true;
 
-    updateButtons();
+    rawFrames = [];
+    processedFrames = [];
 
     for (let i = 3; i > 0; i--) {
 
-        if (!cameraRunning || session !== cameraSession) return;
-
         $("countdown").textContent = i;
 
-        await wait(1000);
+        await sleep(1000);
     }
-
-    if (!cameraRunning || session !== cameraSession) return;
 
     $("countdown").textContent = "";
 
-    frames = [];
+    startTime = performance.now();
 
-    $("frameCount").textContent = "0";
-    $("duration").textContent = "0.0";
-
-    recordStart = performance.now();
-
-    lastRecordTime = -Infinity;
-
-    countingDown = false;
     recording = true;
+    countingDown = false;
 
-    $("status").classList.add("recording");
+    $("stop").disabled = false;
 
-    setStatus("● جار تسجيل الحركة...");
+    $("message").textContent = "جار تسجيل الحركة...";
+};
 
-    updateButtons();
+// ==========================================
+// OFFLINE FILTER
+// ==========================================
+
+function median(values) {
+
+    const sorted = [...values].sort((a,b) => a-b);
+
+    const middle = Math.floor(sorted.length / 2);
+
+    return sorted.length % 2
+        ? sorted[middle]
+        : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
-function stopRecording() {
+function smoothChannel(values, times, level) {
 
-    recording = false;
+    const medianRadius = level >= 3 ? 2 : 1;
 
-    $("status").classList.remove("recording");
+    const sigma = [0, 0.025, 0.045, 0.075, 0.12][level];
 
-    setStatus(
-        "تم تسجيل " + frames.length + " فريم"
-    );
+    const cleaned = values.map((value, i) => {
 
-    updateButtons();
-}
+        const nearby = [];
 
-function previewRecording() {
-
-    if (!frames.length || recording || previewing) return;
-
-    previewing = true;
-
-    const session = ++previewSession;
-
-    const start = performance.now();
-
-    const totalTime = frames[frames.length - 1].time;
-
-    let index = 0;
-
-    setStatus("جار معاينة الحركة المسجلة...");
-
-    updateButtons();
-
-    function play(now) {
-
-        if (session !== previewSession) return;
-
-        const elapsed = (now - start) / 1000;
-
-        while (
-            index < frames.length - 1 &&
-            frames[index + 1].time <= elapsed
+        for (
+            let j = Math.max(0, i - medianRadius);
+            j <= Math.min(values.length - 1, i + medianRadius);
+            j++
         ) {
-            index++;
+            nearby.push(values[j]);
         }
 
-        ctx.fillStyle = "#080c12";
+        return median(nearby);
+    });
 
-        ctx.fillRect(
-            0, 0, canvas.width, canvas.height
-        );
+    return cleaned.map((value, i) => {
 
-        drawHands(frames[index].hands);
+        let sum = 0;
+        let totalWeight = 0;
 
-        $("handCount").textContent =
-            frames[index].hands.length;
+        for (let j = i; j >= 0; j--) {
 
-        if (elapsed < totalTime) {
+            const dt = times[j] - times[i];
 
-            requestAnimationFrame(play);
+            if (Math.abs(dt) > sigma * 3) break;
 
-        } else {
+            const weight = Math.exp(
+                -(dt * dt) / (2 * sigma * sigma)
+            );
 
-            previewing = false;
+            sum += cleaned[j] * weight;
+            totalWeight += weight;
+        }
 
-            setStatus("انتهت معاينة التسجيل");
+        for (let j = i + 1; j < cleaned.length; j++) {
 
-            updateButtons();
+            const dt = times[j] - times[i];
+
+            if (Math.abs(dt) > sigma * 3) break;
+
+            const weight = Math.exp(
+                -(dt * dt) / (2 * sigma * sigma)
+            );
+
+            sum += cleaned[j] * weight;
+            totalWeight += weight;
+        }
+
+        return totalWeight > 0
+            ? sum / totalWeight
+            : value;
+    });
+}
+
+function smoothTrack(track, property, level) {
+
+    if (track.length < 3) return;
+
+    const count = track[0].object[property]?.length || 0;
+
+    const times = track.map(item => item.time);
+
+    for (let joint = 0; joint < count; joint++) {
+
+        for (const axis of ["x", "y", "z"]) {
+
+            const values = track.map(
+                item => item.object[property][joint][axis]
+            );
+
+            const filtered = smoothChannel(
+                values,
+                times,
+                level
+            );
+
+            for (let i = 0; i < track.length; i++) {
+
+                track[i].object[property][joint][axis] =
+                    filtered[i];
+            }
+        }
+    }
+}
+
+function processRecording(frames) {
+
+    const output = clone(frames);
+
+    const level = Number($("smooth").value);
+
+    const tracks = new Map();
+
+    function addTrack(key, object, time) {
+
+        if (!tracks.has(key)) tracks.set(key, []);
+
+        tracks.get(key).push({ object, time });
+    }
+
+    for (const frame of output) {
+
+        for (const hand of frame.hands) {
+
+            addTrack(
+                "hand_" + hand.label,
+                hand,
+                frame.time
+            );
+        }
+
+        for (const arm of frame.forearms) {
+
+            addTrack(
+                "arm_" + arm.label,
+                arm,
+                frame.time
+            );
+        }
+
+        if (frame.face) {
+
+            addTrack(
+                "face",
+                frame.face,
+                frame.time
+            );
         }
     }
 
-    requestAnimationFrame(play);
+    for (const [key, track] of tracks) {
+
+        // فصل التسجيل عند فقدان التتبع لمدة طويلة
+        const segments = [];
+
+        let segment = [];
+
+        for (const item of track) {
+
+            if (
+                segment.length &&
+                item.time -
+                segment[segment.length - 1].time > 0.25
+            ) {
+
+                segments.push(segment);
+                segment = [];
+            }
+
+            segment.push(item);
+        }
+
+        if (segment.length) segments.push(segment);
+
+        for (const part of segments) {
+
+            smoothTrack(
+                part,
+                "landmarks",
+                level
+            );
+
+            if (key !== "face") {
+
+                smoothTrack(
+                    part,
+                    "world_landmarks",
+                    level
+                );
+            }
+        }
+    }
+
+    return output;
 }
 
-function downloadRecording() {
+// ==========================================
+// STOP RECORDING
+// ==========================================
 
-    if (!frames.length) return;
+$("stop").onclick = async () => {
 
-    const duration = frames[frames.length - 1].time;
+    recording = false;
 
-    const data = {
+    $("stop").disabled = true;
+    $("rec").textContent = "";
 
-        version: "1.0",
+    $("message").textContent =
+        "جار إزالة الاهتزازات ومعالجة التسجيل...";
 
-        name: "Hand Motion Studio",
+    await sleep(50);
 
-        target_fps: TARGET_FPS,
+    try {
 
-        duration: duration,
+        processedFrames = processRecording(rawFrames);
 
-        frame_count: frames.length,
+        $("message").textContent =
+            "تمت معالجة التسجيل بنجاح";
 
-        camera: $("cameraType").value,
+        $("download").disabled =
+            processedFrames.length === 0;
+
+        $("preview").disabled =
+            processedFrames.length === 0;
+
+    } catch (error) {
+
+        $("message").textContent =
+            "Processing error: " + error.message;
+    }
+
+    $("record").disabled = false;
+    $("switchCamera").disabled = false;
+};
+
+// ==========================================
+// PREVIEW RECORDING
+// ==========================================
+
+$("preview").onclick = async () => {
+
+    if (!processedFrames.length || previewing) return;
+
+    previewing = true;
+
+    $("record").disabled = true;
+    $("preview").disabled = true;
+    $("switchCamera").disabled = true;
+
+    $("message").textContent =
+        "معاينة الحركة بعد إزالة الاهتزازات";
+
+    const start = performance.now();
+    const firstTime = processedFrames[0].time;
+
+    for (const frame of processedFrames) {
+
+        const target =
+            (frame.time - firstTime) * 1000;
+
+        const elapsed = performance.now() - start;
+
+        if (target > elapsed) {
+
+            await sleep(target - elapsed);
+        }
+
+        drawFrame(frame, false);
+        updateStatus(frame);
+    }
+
+    previewing = false;
+
+    $("record").disabled = false;
+    $("preview").disabled = false;
+    $("switchCamera").disabled = false;
+
+    $("message").textContent =
+        "انتهت المعاينة";
+};
+
+// ==========================================
+// DOWNLOAD JSON
+// ==========================================
+
+$("download").onclick = () => {
+
+    if (!processedFrames.length) return;
+
+    const duration =
+        processedFrames[processedFrames.length - 1].time;
+
+    const output = {
+
+        version: "3.0",
+
+        name: "Motion Capture Studio V3",
+
+        target_fps: 30,
+
+        duration,
+
+        frame_count: processedFrames.length,
+
+        camera: facingMode,
 
         width: canvas.width,
-
         height: canvas.height,
 
-        frames: frames
+        smoothing: Number($("smooth").value),
+
+        frames: processedFrames,
+
+        raw_frames: rawFrames
     };
 
     const blob = new Blob(
-        [JSON.stringify(data)],
+        [JSON.stringify(output)],
         { type: "application/json" }
     );
 
@@ -725,7 +1412,8 @@ function downloadRecording() {
 
     link.href = url;
 
-    link.download = "hand_motion_" + Date.now() + ".json";
+    link.download =
+        `motion_v3_${Date.now()}.json`;
 
     document.body.appendChild(link);
 
@@ -733,24 +1421,11 @@ function downloadRecording() {
 
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 3000);
-
-    setStatus("تم تجهيز ملف الحركة للتحميل");
-}
-
-$("startCamera").onclick = startCamera;
-
-$("stopCamera").onclick = stopCamera;
-
-$("startRecord").onclick = startRecording;
-
-$("stopRecord").onclick = stopRecording;
-
-$("preview").onclick = previewRecording;
-
-$("download").onclick = downloadRecording;
-
-updateButtons();
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+    );
+};
 
 </script>
 
